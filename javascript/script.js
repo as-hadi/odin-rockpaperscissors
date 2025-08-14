@@ -1,50 +1,20 @@
 // This is a practice to make rock paper scissors game
+
+
+function display(text) {
+    const output = document.getElementById("outputgame");
+    output.innerHTML += text + "<br>";
+}
+
+
+
 // First code is for computer choice
 
 let comChoice1 = "rock";
 let comChoice2 = "paper";
 let comChoice3 = "scissors";
 
-let getComputerChoice = Math.ceil(Math.random() * 3);
 
-let computerChoice;
-
-if (getComputerChoice == 1) {
-    computerChoice = comChoice1;
-} else if (getComputerChoice == 2) {
-    computerChoice = comChoice2;
-} else if (getComputerChoice == 3) {
-    computerChoice = comChoice3;
-}
-
-console.log(getComputerChoice)
-console.log(computerChoice);
-
-
-// Then, this is code for human choice
-
-let getHumanChoice;
-let humanChoice = prompt("Input your choice, Please!").toLocaleLowerCase();
-switch(humanChoice) {
-    case "rock":
-        getHumanChoice = "You choose Rock";
-        break;
-    case "paper":
-        getHumanChoice = "You choose Paper";
-        break;
-    case "scissors":
-        getHumanChoice = "You choose Scissors";
-}
-
-console.log(humanChoice);
-console.log(getHumanChoice);
-
-
-// Now i will write the players variable
-
-
-let humanScore = 0;
-let computerScore = 0;
 
 function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
@@ -54,17 +24,62 @@ function playRound(humanChoice, computerChoice) {
         (humanChoice === 'paper' && computerChoice === 'rock') ||
         (humanChoice === 'scissors' && computerChoice === 'paper')
     ) {
+        humanScore++;
         return "You Win!";
     } else {
+        computerScore++;
         return "Computer Wins!";
     }
 }
 
-console.log(playRound(humanChoice, computerChoice));
 
 //Last, it is the code for the play round
 
-function playGame() {
-    
+
+let humanScore = 0;
+let computerScore = 0;
+
+for (let i = 1; i <= 5; i++) {
+    let getComputerChoice = Math.ceil(Math.random() * 3);
+
+    let computerChoice; 
+
+    if (getComputerChoice == 1) {
+        computerChoice = comChoice1;
+    } else if (getComputerChoice == 2) {
+        computerChoice = comChoice2;
+    } else if (getComputerChoice == 3) {
+        computerChoice = comChoice3;
+    }
+
+    let getHumanChoice;
+    let humanChoice = prompt("Input your choice, Please!").toLocaleLowerCase();
+    switch(humanChoice) {
+        case "rock":
+            getHumanChoice = "You choose Rock";
+            break;
+        case "paper":
+            getHumanChoice = "You choose Paper";
+            break;
+        case "scissors":
+            getHumanChoice = "You choose Scissors";
+            break;
+        default:
+            getHumanChoice = "Invalid choice!"
+    }
+
+    display(`Round ${i}`);
+    display("Computer: " + computerChoice);
+    display("You: " + humanChoice);
+    display(getHumanChoice);
+
+    if (getHumanChoice !== "Invalid choice!") {
+        console.log(playRound(humanChoice, computerChoice));
+    } else {
+        console.log("Round skipped due to invalid input!");
+    }
+
+    console.log(`Socre => You: ${humanScore}, Computer: ${computerScore}`);
+    console.log("-----------------");
 }
 
