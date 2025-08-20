@@ -3,10 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Odin Rocks Game</title>
+    <title>Odin Lucky Game</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <p>The display</p>
+    <header>
+        <h1>Rock Paper Scissors</h1>
+    </header>
+
+    <div class="scoreboard">
+        <div id="theHuman" class="badges">Human</div>
+        <div id="theComputer" class="badges">Computer</div>
+        <span id="humanScore">0</span> : <span id="computerScore">0</span>
+    </div>
+    <div class="result">
+        <p>Let's check out the winner!</p>
+    </div>
+
+    <div class="choices">
+        <button id="r">Rock</button>
+        <button id="p">Paper</button>
+        <button id="s">Scissors</button>
+    </div>
+
+
+
+
+
+    <p id="reset">Restart</p>
+    <button id="playAgain">Play Again</button>
+
+
     <div id="outputgame"></div>
     <script src="./javascript/script.js"></script>
 </body>
